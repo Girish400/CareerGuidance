@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigate the 2026 Job Market | Career Coaching</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        /* CSS Variables for Modern Theming */
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #f59e0b;
+            --bg-color: #f8fafc;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --card-bg: #ffffff;
+            --transition: all 0.3s ease;
+        }
+
+        /* Base & Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .nav-links a {
+            margin-left: 2rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 12rem 5% 8rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 800px;
+            margin: 0 auto 2.5rem;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 1.1rem;
+        }
+
+        .btn-accent {
+            background: var(--accent-color);
+            color: white;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+        }
+
+        .btn-accent:hover {
+            transform: translateY(-3px);
+            background: #d97706;
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            margin-left: 1rem;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary-color);
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 4rem;
+        }
+
+        /* Philosophy Section */
+        #philosophy {
+            background: white;
+            text-align: center;
+        }
+
+        #philosophy p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            color: var(--text-muted);
+        }
+
+        /* Grid Layouts */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+
+        .card h3 span {
+            color: var(--accent-color);
+            margin-right: 10px;
+        }
+
+        .card ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .card ul li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .card ul li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* Toolkit Section */
+        #toolkit {
+            background: var(--text-main);
+            color: white;
+        }
+
+        #toolkit .section-title {
+            color: white;
+        }
+
+        #toolkit .section-subtitle {
+            color: #94a3b8;
+        }
+
+        #toolkit .card {
+            background: #334155;
+            border-top: 5px solid var(--accent-color);
+            color: white;
+        }
+
+        #toolkit .card h3 {
+            color: white;
+        }
+
+        #toolkit .card ul li {
+            color: #cbd5e1;
+        }
+
+        #toolkit .card a {
+            color: var(--accent-color);
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background: white;
+            padding: 4rem 5% 2rem;
+            text-align: center;
+        }
+
+        .footer-cta {
+            margin-bottom: 4rem;
+        }
+
+        .footer-cta h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-cta .btn {
+            margin: 1rem 0.5rem;
+        }
+
+        .copyright {
+            border-top: 1px solid #e2e8f0;
+            padding-top: 2rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* Animation Classes (Controlled by jQuery) */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .btn-outline { margin-left: 0; margin-top: 1rem; display: block; }
+            .nav-links { display: none; } /* Simplified for mobile */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">CareerFit 2026</div>
+        <div class="nav-links">
+            <a href="#philosophy">Our Philosophy</a>
+            <a href="#framework">The 6 Steps</a>
+            <a href="#toolkit">Toolkit</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <h1 class="fade-up">Navigate the 2026 Job Market with Confidence</h1>
+        <p class="fade-up">The old way of hiring is dead. In a market flooded with AI applications and ghost jobs, clicking "Easy Apply" isn't enough. We teach you how to tap into the hidden job market, master the "Company-Forward" approach, and land a role that aligns with your true value.</p>
+        <div class="fade-up">
+            <a href="#framework" class="btn btn-accent">Start Your Journey</a>
+            <a href="#contact" class="btn btn-outline">Book a Free Discovery Call</a>
+        </div>
+    </header>
+
+    <!-- Philosophy Section -->
+    <section id="philosophy" class="fade-up">
+        <h2 class="section-title">Our Philosophy: The "Company-Forward" Approach</h2>
+        <h3 class="section-subtitle">Stop chasing jobs. Start targeting companies.</h3>
+        <p>Currently, up to 22% of online job postings are "ghost jobs," and applicant tracking systems are clogged with AI-generated resumes. We shift your strategy from a <strong>Job-Forward Approach</strong> (spraying your resume at random open roles) to a <strong>Company-Forward Approach</strong> (building relationships with 10–20 dream companies and getting hired through the hidden job market).</p>
+    </section>
+
+    <!-- 6-Step Framework Section -->
+    <section id="framework">
+        <h2 class="section-title fade-up">The 6-Step Career Coaching Framework</h2>
+        <h3 class="section-subtitle fade-up">A proven system to land your next big role.</h3>
+        
+        <div class="grid-container">
+            <!-- Step 1 -->
+            <div class="card fade-up">
+                <h3><span>1.</span> Self-Discovery & Clarity</h3>
+                <p><em>Find your true north before you start walking.</em></p>
+                <ul>
+                    <li>Identify your strengths, skills, and natural interests.</li>
+                    <li>Reflect on past roles: what energized vs drained you.</li>
+                    <li>Clarify your ideal role, company type, and work environment.</li>
+                    <li>Determine if a strategic career pivot is necessary.</li>
+                </ul>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="card fade-up">
+                <h3><span>2.</span> Goal Setting & Positioning</h3>
+                <p><em>Build your roadmap and target your dream destinations.</em></p>
+                <ul>
+                    <li>Define 2–3 specific job titles for a laser-focused search.</li>
+                    <li>Identify a "Dream List" of 10–20 target companies.</li>
+                    <li>Understand the exact job requirements and identify gaps.</li>
+                    <li>Craft a clear, compelling career narrative.</li>
+                </ul>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="card fade-up">
+                <h3><span>3.</span> Resume & LinkedIn Optimization</h3>
+                <p><em>Keep your resume warm and ready for the digital screen.</em></p>
+                <ul>
+                    <li>Tailor your resume to highlight measurable impact over tasks.</li>
+                    <li>Beat the bots with ATS-friendly formatting.</li>
+                    <li>Showcase AI literacy (ChatGPT, Claude, Copilot).</li>
+                    <li>Optimize your LinkedIn headline, summary, and keywords.</li>
+                </ul>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="card fade-up">
+                <h3><span>4.</span> Skill Gap Analysis & Upskilling</h3>
+                <p><em>Bridge the gap between where you are and where you want to be.</em></p>
+                <ul>
+                    <li>Identify gaps vs. target job descriptions.</li>
+                    <li>Prioritize must-have vs. nice-to-have skills.</li>
+                    <li>Take focused courses and professional certifications.</li>
+                    <li>Build proof via portfolios, case studies, and real examples.</li>
+                </ul>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="card fade-up">
+                <h3><span>5.</span> Networking & Visibility</h3>
+                <p><em>ABN: Always Be Networking. Tap the hidden market.</em></p>
+                <ul>
+                    <li>Reach out to connections, alumni, and department heads.</li>
+                    <li>Ask for informational chats, not just direct referrals.</li>
+                    <li>Engage actively on LinkedIn (posts, comments, thought leadership).</li>
+                    <li>Build genuine relationships, not transactional asks.</li>
+                </ul>
+            </div>
+
+            <!-- Step 6 -->
+            <div class="card fade-up">
+                <h3><span>6.</span> Interview Prep & Execution</h3>
+                <p><em>Turn interviews into meaningful conversations.</em></p>
+                <ul>
+                    <li>Prepare STAR stories for key experiences.</li>
+                    <li>Practice behavioral + role-specific questions.</li>
+                    <li>Research companies deeply to position yourself as a solution.</li>
+                    <li>Send thoughtful follow-up notes and iterate after each interview.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Toolkit Section -->
+    <section id="toolkit">
+        <h2 class="section-title fade-up">The Career Accelerator Toolkit</h2>
+        <h3 class="section-subtitle fade-up">Data and AI-powered tools to give you an unfair advantage.</h3>
+        
+        <div class="grid-container">
+            <div class="card fade-up">
+                <h3>Exploration & Market Data</h3>
+                <ul>
+                    <li><a href="https://www.onetonline.org/" target="_blank">O*NET Online</a>: The gold standard for detailed occupational data and required skills.</li>
+                    <li><a href="https://www.payscale.com/" target="_blank">Payscale</a>: Your secret weapon for salary negotiations based on real market value.</li>
+                    <li><a href="https://www.glassdoor.com/" target="_blank">Glassdoor</a>: Use "community bowls" to discuss industry trends and company culture.</li>
+                </ul>
+            </div>
+
+            <div class="card fade-up">
+                <h3>Job Search & Networking</h3>
+                <ul>
+                    <li><a href="https://www.linkedin.com/" target="_blank">LinkedIn</a>: The ultimate hub. Use the Alumni Tool to find warm connections.</li>
+                    <li><a href="https://www.theladders.com/" target="_blank">Ladders</a>: Curated for mid-to-senior roles ($100k+), filtering out entry-level noise.</li>
+                    <li><a href="https://www.flexjobs.com/" target="_blank">FlexJobs</a>: The safest, fully-vetted platform for finding legitimate remote/hybrid roles.</li>
+                </ul>
+            </div>
+
+            <div class="card fade-up">
+                <h3>AI-Powered Career Tools</h3>
+                <ul>
+                    <li><a href="https://www.tealhq.com/" target="_blank">Teal</a>: A job search tracker, resume builder, and LinkedIn optimizer.</li>
+                    <li><a href="https://www.jobscan.co/" target="_blank">Jobscan</a>: Compare your resume against job descriptions to bypass ATS algorithms.</li>
+                    <li><a href="https://yoodli.ai/" target="_blank">Yoodli</a>: An AI communication coach that perfects your pacing and interview delivery.</li>
+                </ul>
+            </div>
+
+            <div class="card fade-up">
+                <h3>Skill Development</h3>
+                <ul>
+                    <li><a href="https://www.coursera.org/" target="_blank">Coursera</a>: Gain professional, recruiter-recognized certificates from tech giants.</li>
+                    <li><a href="https://www.betterup.com/" target="_blank">BetterUp</a>: World-class professional coaching focused on leadership and mental fitness.</li>
+                    <li><a href="https://www.themuse.com/" target="_blank">The Muse</a>: Behind-the-scenes company insights and workplace navigation advice.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="footer-cta fade-up">
+            <h2>The job search takes an average of 7 months today. Don't do it alone.</h2>
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">Let’s build a strategy that works for the modern hiring landscape.</p>
+            <a href="#contact" class="btn btn-primary" style="background: var(--primary-color); color: white;">Let's Work Together</a>
+            <a href="#resume" class="btn btn-outline" style="border-color: var(--primary-color); color: var(--primary-color);">Download Free ATS Resume Template</a>
+        </div>
+
+        <div class="copyright">
+            <p>Designed and Written by Author: <strong>Sonia Halbe</strong></p>
+            <p style="font-size: 0.9rem; margin-top: 0.5rem; font-weight: normal;">&copy; 2026 Career Coaching Framework. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- jQuery Scripts -->
+    <script>
+        $(document).ready(function() {
+            
+            // 1. Smooth Scrolling for Navigation Links
+            $('nav a[href^="#"]').on('click', function(e) {
+                e.preventDefault();
+                var target = this.hash;
+                var $target = $(target);
+                
+                // Animate scroll to target element (subtracting nav height)
+                $('html, body').stop().animate({
+                    'scrollTop': $target.offset().top - 70
+                }, 800, 'swing');
+            });
+
+            // 2. Scroll Reveal Animation (Fade-Up)
+            function checkReveal() {
+                var windowHeight = $(window).height();
+                var scrollTop = $(window).scrollTop();
+                var revealPoint = 100; // Trigger animation 100px before element is in view
+
+                $('.fade-up').each(function() {
+                    var elementTop = $(this).offset().top;
+                    if (scrollTop + windowHeight - revealPoint > elementTop) {
+                        $(this).addClass('visible');
+                    }
+                });
+            }
+
+            // Trigger reveal on scroll
+            $(window).on('scroll', checkReveal);
+            
+            // Trigger reveal on load for elements already in the viewport
+            checkReveal();
+            
+            // 3. Navbar background shadow on scroll
+            $(window).on('scroll', function() {
+                if ($(window).scrollTop() > 50) {
+                    $('nav').css('box-shadow', '0 4px 15px rgba(0,0,0,0.1)');
+                } else {
+                    $('nav').css('box-shadow', '0 2px 10px rgba(0,0,0,0.05)');
+                }
+            });
+
+        });
+    </script>
+</body>
+</html>
